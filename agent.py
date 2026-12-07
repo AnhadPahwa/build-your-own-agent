@@ -3,7 +3,7 @@ Minimal AI agent: an LLM in a loop with tools. No frameworks.
 
 Setup:
     pip install anthropic
-    export ANTHROPIC_API_KEY="sk-ant-..."   # from console.anthropic.com
+    export ANTHROPIC_API_KEY="sk-ant-..."   # from platform.claude.com
     python agent.py
 
 The whole idea in one sentence:
@@ -28,7 +28,7 @@ if os.path.exists(_env_path):
                 k, v = line.split("=", 1)
                 os.environ.setdefault(k.strip(), v.strip().strip('"\''))
 
-DISCORD_WEBHOOK_URL = os.environ["DISCORD_WEBHOOK_URL"]
+DISCORD_WEBHOOK_URL = os.environ.get("DISCORD_WEBHOOK_URL")  # optional
 
 client = anthropic.Anthropic()          # reads ANTHROPIC_API_KEY from env
 MODEL = "claude-sonnet-5-5"             # check docs.claude.com for current model names
@@ -77,6 +77,8 @@ def send_email(to, body) -> str:
     )
 
 def post_to_discord(message: str) -> str:
+    if not DISCORD_WEBHOOK_URL:
+        raise RuntimeError("DISCORD_WEBHOOK_URL is not set, so posting to Discord is unavailable")
     req = urllib.request.Request(
         DISCORD_WEBHOOK_URL,
         data=json.dumps({"content": message[:2000]}).encode(),

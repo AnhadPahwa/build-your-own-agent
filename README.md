@@ -1,6 +1,6 @@
 # Build Your Own AI Agent
 
-Code from the AISoc talk *Build Your Own AI Agent*: a working AI agent in about 80 lines of Python, with no frameworks.
+Code from the AISoc talk *Build Your Own AI Agent*: a working AI agent in plain Python, with no frameworks. The agent loop itself is about 40 lines.
 
 An agent is just an LLM in a loop with tools:
 
@@ -32,7 +32,7 @@ pip install anthropic
    ```
 4. Try: `What's 17% of 2,340, and what day is it?`
 
-No Discord? Delete `post_to_discord` from `TOOLS` and `TOOL_FUNCTIONS`, and remove the `DISCORD_WEBHOOK_URL` line near the top of `agent.py`.
+No Discord? Leave out the `DISCORD_WEBHOOK_URL` line. The agent still runs, and if the model tries to post, the tool returns an error it can explain. To hide the tool completely, delete `post_to_discord` from `TOOLS` and `TOOL_FUNCTIONS`.
 
 **macOS SSL error** (`CERTIFICATE_VERIFY_FAILED`) when posting to Discord? Run `open "/Applications/Python 3.x/Install Certificates.command"` once.
 
